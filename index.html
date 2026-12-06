@@ -3,74 +3,224 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
   <title>حرف‌هایی از ته دل ❤️</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #342b35;
-      --muted: #756875;
-      --rose: #d94f78;
-      --rose-soft: #fff0f4;
-      --paper: #fffafb;
-      --line: #f2d8e1;
+      --ink: #382936;
+      --muted: #806d7d;
+      --rose: #d94f83;
+      --rose-dark: #a93668;
+      --rose-soft: #fff0f5;
+      --paper: rgba(255, 253, 254, .92);
+      --line: #f3d5e1;
+      --shadow: 0 24px 70px rgba(126, 54, 91, .15);
     }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
+      min-height: 100vh;
       margin: 0;
-      padding: 28px 14px;
-      background: linear-gradient(145deg, #fff0f4, #f8f2ff 55%, #fff8ed);
+      padding: clamp(16px, 4vw, 48px) 14px;
       color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 185, 210, .42), transparent 28rem),
+        radial-gradient(circle at 88% 82%, rgba(214, 194, 255, .36), transparent 30rem),
+        linear-gradient(135deg, #fff2f6 0%, #f8f2ff 52%, #fff8f0 100%);
+      background-attachment: fixed;
       font-family: Tahoma, "Segoe UI", Arial, sans-serif;
       line-height: 2.15;
+      -webkit-font-smoothing: antialiased;
     }
+
     main {
-      width: min(820px, 100%);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      width: min(850px, 100%);
       margin: 0 auto;
-      padding: clamp(22px, 5vw, 48px);
+      padding: clamp(22px, 5.5vw, 58px);
       background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: 0 16px 50px rgba(111, 55, 79, .10);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: clamp(22px, 4vw, 34px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
+
+    main::before,
+    main::after {
+      position: absolute;
+      z-index: -1;
+      color: rgba(217, 79, 131, .07);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    main::before {
+      content: "♡";
+      top: 16px;
+      left: 22px;
+      font-size: clamp(70px, 12vw, 130px);
+      transform: rotate(-15deg);
+    }
+
+    main::after {
+      content: "♥";
+      right: 18px;
+      bottom: 24px;
+      font-size: clamp(48px, 8vw, 90px);
+      transform: rotate(12deg);
+    }
+
     header {
+      position: relative;
       text-align: center;
-      margin-bottom: 30px;
-      padding-bottom: 22px;
+      margin-bottom: 34px;
+      padding: 8px 8px 28px;
       border-bottom: 1px solid var(--line);
     }
+
+    header::after {
+      content: "✦  ✧  ♥  ✧  ✦";
+      display: block;
+      margin-top: 12px;
+      color: #e58aaa;
+      letter-spacing: 5px;
+      font-size: 15px;
+    }
+
     h1 {
-      margin: 0 0 8px;
-      color: var(--rose);
-      font-size: clamp(1.45rem, 5vw, 2rem);
+      margin: 0 0 9px;
+      color: var(--rose-dark);
+      font-size: clamp(1.55rem, 5vw, 2.35rem);
+      line-height: 1.7;
+      text-shadow: 0 4px 18px rgba(217, 79, 131, .13);
     }
-    .subtitle { color: var(--muted); margin: 0; }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(.92rem, 2.5vw, 1.05rem);
+    }
+
     h2 {
-      margin: 30px 0 10px;
-      color: #b83e68;
-      font-size: 1.15rem;
+      position: relative;
+      margin: 34px 0 14px;
+      padding: 10px 15px 10px 12px;
+      color: var(--rose-dark);
+      font-size: clamp(1.03rem, 3.2vw, 1.2rem);
+      line-height: 1.9;
+      background: linear-gradient(90deg, rgba(255, 239, 245, .35), rgba(255, 226, 237, .9));
+      border-right: 4px solid var(--rose);
+      border-radius: 12px 5px 5px 12px;
     }
-    p { margin: 10px 0; }
+
+    p {
+      margin: 12px 0;
+      font-size: clamp(.96rem, 2.5vw, 1.04rem);
+      text-wrap: pretty;
+    }
+
+    main > p:first-of-type {
+      padding: 17px 19px;
+      background: linear-gradient(135deg, #fff2f6, #fff8fb);
+      border: 1px solid #f7dce6;
+      border-radius: 17px;
+    }
+
     ul {
-      padding-right: 1.35rem;
-      margin: 10px 0 18px;
+      padding: 4px 0 4px 0;
+      margin: 14px 0 22px;
+      list-style: none;
     }
-    li { padding-right: 3px; margin: 5px 0; }
+
+    li {
+      position: relative;
+      margin: 9px 0;
+      padding: 10px 15px;
+      background: rgba(255, 244, 248, .78);
+      border: 1px solid rgba(243, 213, 225, .8);
+      border-radius: 13px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    li:hover {
+      transform: translateX(-3px);
+      background: #fff0f5;
+      box-shadow: 0 7px 18px rgba(173, 74, 116, .08);
+    }
+
     .closing {
-      margin-top: 30px;
-      padding: 20px;
-      background: var(--rose-soft);
-      border: 1px solid var(--line);
-      border-radius: 18px;
+      position: relative;
+      margin-top: 38px;
+      padding: clamp(18px, 4vw, 28px);
+      background:
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, .9), transparent 45%),
+        linear-gradient(135deg, #fff0f5, #fff7fb 58%, #f9f2ff);
+      border: 1px solid #f0cbd9;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(173, 74, 116, .08);
     }
+
+    .closing h2 {
+      margin-top: 0;
+      background: rgba(255, 255, 255, .58);
+    }
+
+    .closing p:last-child {
+      color: var(--rose-dark);
+      font-weight: 700;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
-      margin-top: 28px;
-      font-size: .92rem;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: .95rem;
     }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 9px 24px;
+        background-attachment: scroll;
+      }
+
+      main {
+        padding: 22px 17px;
+        border-radius: 22px;
+      }
+
+      header { margin-bottom: 25px; padding-bottom: 21px; }
+      h2 { margin-top: 27px; padding: 9px 12px; }
+      p { line-height: 2.05; }
+      li { padding: 9px 11px; }
+      .closing { margin-top: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+
     @media print {
       body { background: white; padding: 0; }
-      main { width: 100%; border: 0; box-shadow: none; border-radius: 0; }
+      main {
+        width: 100%;
+        border: 0;
+        box-shadow: none;
+        border-radius: 0;
+        background: white;
+        backdrop-filter: none;
+      }
+      main::before, main::after { display: none; }
+      h2, li, .closing { break-inside: avoid; }
     }
   </style>
 </head>
@@ -80,23 +230,19 @@
       <h1>❤️ حرف‌هایی از ته دل ❤️</h1>
       <p class="subtitle">برای کسی که دوستش دارم 🥹</p>
     </header>
-
     <p>❤️ عشقم، می‌خوام چند تا موضوع مهم رو باهات در میون بذارم. لطفاً این پیام رو با حوصله بخون و قبل از هر جوابی خوب بهش فکر کن. 🥺❤️</p>
     <p>اول از همه می‌خوام بیشتر با طرز فکر، اهداف و برنامه‌های زندگی من آشنا بشی.</p>
-
     <h2>💻🩺 درباره شغل و مسیر زندگی من:</h2>
     <p>من دو مسیر شغلی دارم؛ یکی برنامه‌نویسی و دیگری بهیاری و پرستاری.</p>
     <p>رسیدن به هر دوی این مسیرها آسون نیست. من باید درس بخونم، یاد بگیرم، تمرین کنم، تلاش کنم و زمان زیادی برای پیشرفت خودم بذارم.</p>
     <p>برنامه‌نویسی نیاز به تمرکز، یادگیری مداوم و به‌روز بودن داره و مسیر درمان و پرستاری هم به درس خوندن، دانش و مسئولیت‌پذیری زیادی نیاز داره.</p>
     <p>پس طبیعیه که بعضی روزها واقعاً سرم شلوغ باشه و نتونم اون‌طور که دلم می‌خواد وقت آزاد داشته باشم.</p>
-
     <h2>🎯 هدف من از تمام این تلاش‌ها چیه؟</h2>
     <p>من فقط نمی‌خوام امروز رو بگذرونم و به فردا فکر نکنم.</p>
     <p>هدفم استقلال مالی، ساختن یک زندگی خوب، رسیدن به موفقیت و در نهایت راه‌اندازی کسب‌وکار خودمه.</p>
     <p>دوست دارم در آینده به جایگاهی برسم که نتیجه تمام زحمت‌هایی رو که امروز می‌کشم ببینم.</p>
     <p>دوست دارم روی پای خودم بایستم، برای زندگی‌ام تصمیم بگیرم و بتونم آینده‌ای با آرامش و امکانات خوب بسازم.</p>
     <p>و قشنگ‌ترین قسمت این هدف برای من اینه که اگر قرار باشه در آینده زندگی مشترکی داشته باشم، بتونم برای اون زندگی هم تلاش کرده باشم. 🏡❤️</p>
-
     <h2>⏳ درباره زمان و ارتباطمون:</h2>
     <p>یه موضوع خیلی مهم وجود داره که می‌خوام از همین الان بدونی.</p>
     <p>من نمی‌تونم همیشه در دسترس باشم، همیشه آنلاین باشم یا هر ساعتی که دلت خواست باهات تلفنی صحبت کنم.</p>
@@ -107,7 +253,6 @@
     <p>گاهی مجبورم به جای صحبت کردن، درس بخونم. گاهی باید چند ساعت روی برنامه‌نویسی تمرکز کنم و گاهی هم واقعاً خسته‌ام و نیاز به استراحت دارم.</p>
     <p>اما این رو بدون که کمبود زمان به معنی کمبود علاقه نیست. ❤️</p>
     <p>من دوست دارم وقتی با هم صحبت می‌کنیم، با آرامش و از روی علاقه باشه، نه از روی اجبار و ترس از ناراحت شدنت.</p>
-
     <h2>💗 انتظارات من از تو:</h2>
     <p>من ازت انتظارهای عجیب و غیرممکن ندارم.</p>
     <p>فقط می‌خوام:</p>
@@ -122,7 +267,6 @@
       <li>🕊️ مشکلاتمون رو با صحبت و تفاهم حل کنیم، نه با قهر و دلخوری‌های طولانی.</li>
     </ul>
     <p>من نمی‌خوام رابطه‌مون مانع پیشرفت هیچ‌کدوممون بشه؛ دوست دارم باعث رشد هر دومون بشه.</p>
-
     <h2>🥹 اما من در مقابل چه چیزی به تو قول می‌دم؟</h2>
     <p>من هم مسئولیت‌های خودم رو در این رابطه می‌پذیرم.</p>
     <p>قول می‌دم وقتی وقت آزاد دارم، با تمام توجه و علاقه کنار تو باشم.</p>
@@ -132,7 +276,6 @@
     <p>قول می‌دم اگر مشکلی بینمون پیش اومد، به جای فرار کردن یا سکوت کردن، درباره‌اش باهات صحبت کنم.</p>
     <p>قول می‌دم برای ساختن آینده‌ای بهتر تلاش کنم و تو رو در برنامه‌های آینده‌ام نادیده نگیرم.</p>
     <p>من نمی‌خوام فقط از تو انتظار داشته باشم؛ خودم هم باید برای این رابطه وقت، انرژی، محبت و مسئولیت بذارم. ❤️</p>
-
     <h2>⚠️ و در آخر، مهم‌ترین حرفم:</h2>
     <p>از تو می‌خوام قبل از اینکه جواب این پیام رو بدی، واقعاً به همه چیز فکر کنی.</p>
     <p>من کسی رو نمی‌خوام که امروز از روی احساسات بگه همه این شرایط رو قبول دارم، اما چند روز، چند هفته، چند ماه یا حتی چند سال بعد به خاطر همین شرایط خسته بشه و بگه دیگه نمی‌تونه ادامه بده.</p>
@@ -140,7 +283,6 @@
     <p>اگر فکر می‌کنی می‌تونی با این شرایط کنار بیای، می‌تونی کنارم بمونی و با هم برای ساختن یک رابطه خوب تلاش کنیم.</p>
     <p>اما اگر فکر می‌کنی به حضور دائمی من نیاز داری یا این سبک زندگی برات قابل قبول نیست، ترجیح می‌دم همین الان صادقانه بهم بگی. حتی اگر تصمیم به تموم کردن رابطه باشه.</p>
     <p>من نمی‌خوام کسی رو مجبور به موندن کنم و نمی‌خوام تو هم به خاطر ترس از ناراحت کردن من، چیزی رو قبول کنی که واقعاً نمی‌تونی باهاش کنار بیای.</p>
-
     <section class="closing">
       <h2>❤️ حرف آخرم:</h2>
       <p>من دوست دارم عشق و پیشرفت در کنار هم باشن، نه در مقابل هم.</p>
@@ -151,7 +293,6 @@
       <p>دوست دارم کنار هم رشد کنیم، موفق بشیم و روزی به عقب نگاه کنیم و بگیم تمام این سختی‌ها ارزشش رو داشت. 🥹❤️</p>
       <p>دوستت دارم و امیدوارم تصمیمی که می‌گیری، تصمیم واقعی قلب و منطقت باشه. 🌹❤️</p>
     </section>
-
     <footer>با عشق ❤️</footer>
   </main>
 </body>
